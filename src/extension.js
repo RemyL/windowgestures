@@ -794,16 +794,6 @@ class Manager {
             this._edgeAction = WindowEdgeAction.MOVE
                 | WindowEdgeAction.MOVE_SNAP_RIGHT;
         }
-        else if (allowMoveSnap && winY < mY) {
-            this._showPreview(
-                this._monitorArea.x,
-                this._monitorArea.y,
-                this._monitorArea.width,
-                this._monitorArea.height
-            );
-            this._edgeAction = WindowEdgeAction.MOVE
-                | WindowEdgeAction.MOVE_SNAP_TOP;
-        }
         else {
             this._edgeAction = WindowEdgeAction.MOVE;
             this._hidePreview();
@@ -1117,6 +1107,7 @@ class Manager {
                                 !this._targetWindow.is_maximized() &&
                                 this._targetWindow.allows_move()) {
                                 this._edgeAction = WindowEdgeAction.MOVE;
+                                this._sendKeyPress([Clutter.KEY_Control_L , Clutter.KEY_Super_L , Clutter.KEY_b]);
                                 return this._swipeUpdateMove(dx, dy);
                             }
                         }
@@ -1330,12 +1321,8 @@ class Manager {
         // Check move snap
         if (this._isEdge(WindowEdgeAction.MOVE)) {
             this._hidePreview();
-            if (this._isEdge(WindowEdgeAction.MOVE_SNAP_TOP)) {
-                if (this._targetWindow.can_maximize()) {
-                    this._resetWinPos();
-                    this._targetWindow.set_maximize_flags(Meta.MaximizeFlags.BOTH);
-                }
-            }
+            this._sendKeyPress([Clutter.KEY_Control_L , Clutter.KEY_Super_L , Clutter.KEY_e]);
+
             else if (this._isEdge(WindowEdgeAction.MOVE_SNAP_LEFT)) {
                 this._resetWinPos();
                 this._setSnapWindow(0);
