@@ -738,7 +738,7 @@ class Manager {
     }
 
     // Swipe window move handler
-    _swipeUpdateMove() {
+    _swipeUpdateMove(dx, dy) {
         this._activateWindow();
 
         // gnome-shell-extension-tiling-assistant support
@@ -757,7 +757,9 @@ class Manager {
                 this._sendKeyPress([Clutter.KEY_Super_L, Clutter.KEY_Down]);
             }
         }
-
+        
+        this._movePointer(dx, dy)
+        
         let allowMoveSnap = this._getEnableMoveSnap();
         // Move calculation
         let mX = this._monitorArea.x;
@@ -1064,7 +1066,7 @@ class Manager {
 
         // Move & Resize Handler
         if (this._isEdge(WindowEdgeAction.MOVE)) {
-            return this._swipeUpdateMove();
+            return this._swipeUpdateMove(dx, dy);
         }
         else if (this._isEdge(WindowEdgeAction.RESIZE)) {
             return this._swipeUpdateResize(dx, dy);
@@ -1115,7 +1117,7 @@ class Manager {
                                 !this._targetWindow.is_maximized() &&
                                 this._targetWindow.allows_move()) {
                                 this._edgeAction = WindowEdgeAction.MOVE;
-                                return this._swipeUpdateMove();
+                                return this._swipeUpdateMove(dx, dy);
                             }
                         }
                     }
