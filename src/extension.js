@@ -1323,7 +1323,7 @@ class Manager {
             this._hidePreview();
             this._sendKeyPress([Clutter.KEY_Control_L , Clutter.KEY_Super_L , Clutter.KEY_e]);
 
-            else if (this._isEdge(WindowEdgeAction.MOVE_SNAP_LEFT)) {
+            if (this._isEdge(WindowEdgeAction.MOVE_SNAP_LEFT)) {
                 this._resetWinPos();
                 this._setSnapWindow(0);
             }
