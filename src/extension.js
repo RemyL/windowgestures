@@ -148,7 +148,6 @@ class Manager {
         this._clearVars();
         this._isettings = null;
         this._settings = null;
-        this._ShaderClass = null;
     }
 
     // Initialize variables
@@ -225,12 +224,12 @@ class Manager {
                 event.get_touchpad_gesture_finger_count = () => {
                     let real_count = event._get_touchpad_gesture_finger_count();
                     if (me._hooked || (real_count == me._gestureNumFinger())) {
-                        return 0;
+                        return real_count;
                     }
                     else if (real_count >= 3) {
                         return 3;
                     }
-                    return 0;
+                    return real_count;
                 };
                 if (me._hooked) {
                     return Clutter.EVENT_STOP;
@@ -337,52 +336,6 @@ class Manager {
         };
         ui._parent.add_child(ui);
         return ui;
-    }
-
-    // Create Shader Effect
-    _createShader(type, actor, name) {
-        let fx = new Clutter.ShaderEffect(
-            { shader_type: Clutter.ShaderType.FRAGMENT_SHADER }
-        );
-        let shader = '';
-        if (type == 'close') {
-            shader =
-                'color.g *= 1-(0.3*value); ' +
-                'color.b *= 1-(0.34*value); ';
-        }
-        else {
-            shader =
-                'color.rgb *= 1.0-value; ';
-        }
-        fx.set_shader_source(
-            'uniform sampler2D tex; ' +
-            'uniform float value; ' +
-            'void main() { ' +
-            'vec4 color=texture2D(tex,cogl_tex_coord_in[0].st);' +
-            shader +
-            'cogl_color_out = color * cogl_color_in;}'
-        );
-        fx.set_uniform_value('tex', 0);
-        fx.setValue = function (v) {
-            fx.set_uniform_value('value', v);
-        }
-        if (actor) {
-            fx._fxname = name;
-            actor.fx = fx;
-            if (actor.get_effect(name)) {
-                actor.remove_effect_by_name(name);
-            }
-            actor.add_effect_with_name(name, fx);
-        }
-        fx.release = () => {
-            if (actor) {
-                actor.remove_effect_by_name(actor.fx._fxname);
-                actor.fx = null;
-                actor = null;
-            }
-            fx = null;
-        };
-        return fx;
     }
 
     // Velocity functions
@@ -1733,7 +1686,7 @@ class Manager {
             }
         }
         else if (id == 2) {
-            //
+        //
             // CLOSE WINDOW ACTION
             //
             if (this._isOnOverview()) {
@@ -1754,7 +1707,6 @@ class Manager {
                     this._actionWidgets.close = ui;
                     if (ui) {
                         ui.set_pivot_point(0.5, 0.5);
-                        this._createShader('close', ui, 'closeindicator');
                         ui.fx?.setValue(0);
                     }
                 }
