@@ -2448,8 +2448,8 @@ class Manager {
                 // Ignore if non end
                 return;
             }
-            // ALT+TAB
-            this._sendKeyPress([Clutter.KEY_Alt_L, Clutter.KEY_Tab]);
+            // Run (Shift+Super+T)
+            this._sendKeyPress([Clutter.KEY_Shift_L, Clutter.KEY_Super_L,Clutter.KEY_t]);
         }
         else if (id == 19 || id == 20) {
             if (!state || progress < 1.0) {

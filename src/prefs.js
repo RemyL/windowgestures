@@ -120,7 +120,7 @@ export default class extends ExtensionPreferences {
             "Application Grid",     // 20
             "Quick settings",       // 21
             "Notification",         // 22
-            "Run (Alt+F2)",         // 23
+            "Run (Shift+Super+T)",         // 23
 
         ];
 
