@@ -2608,14 +2608,17 @@ class Manager {
                             this._actionWidgets.tilerHider = null;
                         }
                         if (this._actionWidgets[wid] && (progress > 0)) {
+                            const workspaceManager = global.workspace_manager;
+                            const currentIndex = activeWin.get_workspace().index();
+                        
                             if (ui == 1) {
                                 activeWin.set_maximize_flags(Meta.MaximizeFlags.BOTH);
                             }
-                            else if (ui == 2) {
-                                this._setSnapWindow(0);
+                            else if (ui == 2 && currentIndex !== 0) {
+                                activeWin.change_workspace_by_index(currentIndex - 1, false);
                             }
-                            else if (ui == 3) {
-                                this._setSnapWindow(1);
+                            else if (ui == 3 && currentIndex < workspaceManager.n_workspaces - 1) {
+                                activeWin.change_workspace_by_index(currentIndex + 1, false);
                             }
                         }
                         this._actionWidgets.tilerHider = setTimeout(
